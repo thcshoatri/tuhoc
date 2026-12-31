@@ -219,7 +219,7 @@ body.nav-open .sidebar{transform:none;visibility:visible}body.nav-open .overlay{
 <div id="rs"></div>
 <label for="c2" style="font-weight:600">Một việc cụ thể thầy cô sẽ thực hiện sau khóa học</label>
 <select id="c2" style="width:100%;min-height:46px;font:inherit;padding:8px;border-radius:8px"></select>
-<p style="margin-top:18px">Học xong, nhờ thầy cô sao chép phiếu dưới đây và gửi thầy Huỳnh Đức Hòa để trường tổng hợp. Thầy cô giữ nguyên nội dung phiếu, vì sửa chữ thì mã xác nhận sẽ không còn khớp.</p>
+<p style="margin-top:18px">Học xong, nhờ thầy cô sao chép phiếu dưới đây và gửi đ/c Huỳnh Đức Hòa (Phó Hiệu trưởng phụ trách) để trường tổng hợp. Thầy cô giữ nguyên nội dung phiếu, vì sửa chữ thì mã xác nhận sẽ không còn khớp.</p>
 <textarea id="out" rows="14" readonly aria-label="Nội dung phiếu kết quả"></textarea>
 <p style="margin-top:12px"><button class="go" id="copy">Sao chép phiếu kết quả</button> <span id="cm" role="status"></span></p>
 <p style="margin-top:30px"><button id="wipe">Xóa kết quả khóa này và học lại từ đầu</button> <span id="wc" hidden>Xóa hết điểm và câu trả lời của khóa này trên máy này? <button id="wy">Xóa</button> <button id="wn">Không xóa</button></span></p>
@@ -893,11 +893,11 @@ const LESSON={
 };
 // ---------------- bài học (kiểu bài giảng điện tử: mục lục trái, trang ngắn, bấm chọn có phản hồi) ----------------
 LESSON['atm:mo-dau']={pages:[{g:'Mở đầu',t:'Cách học khóa này',src:[0,1,2,3],b:[
-  ['steps','Học thế nào cho gọn?',[['Mỗi lần một bài',['Khóa có 6 bài, mỗi bài khoảng 8 đến 11 trang ngắn. Học lúc nào tiện cũng được.']],['Bấm chọn, không phải viết',['Chọn sai cũng không sao, có giải thích ngay bên dưới.']],['Làm 10 câu cuối bài',['Đúng từ 8 câu thì mở bài kế tiếp. Làm lại bao nhiêu lần cũng được.']],['Gửi phiếu hoàn thành',['Xong 6 bài, vào mục Kết quả, sao chép phiếu gửi thầy Hòa.']]]],
+  ['steps','Học thế nào cho gọn?',[['Mỗi lần một bài',['Khóa có 6 bài, mỗi bài khoảng 8 đến 11 trang ngắn. Học lúc nào tiện cũng được.']],['Bấm chọn, không phải viết',['Chọn sai cũng không sao, có giải thích ngay bên dưới.']],['Làm 10 câu cuối bài',['Đúng từ 8 câu thì mở bài kế tiếp. Số lần làm lại không giới hạn.']],['Gửi phiếu hoàn thành',['Xong 6 bài, vào mục Kết quả, sao chép phiếu gửi đ/c Huỳnh Đức Hòa (Phó Hiệu trưởng phụ trách).']]]],
   ['note','Một số trang có nhắc đến xâm hại, bạo lực và tự gây hại. Thầy cô thấy nặng nề thì cứ tạm dừng, học tiếp sau.'],
   ['key','📖 Cần đọc kỹ hơn?','Cuối mỗi trang có nút <b>“Đọc nguyên văn tài liệu”</b>, giữ đủ nội dung của Bộ.']]}]};
 LESSON['pcmt:mo-dau']={pages:[{g:'Mở đầu',t:'Cách học khóa này',src:[0,1],b:[
-  ['steps','Học thế nào cho gọn?',[['Ba bài ngắn',['Hiểu đúng kiến thức; thiết kế hoạt động; tiếp nhận và phối hợp.']],['Bấm chọn, không phải viết',['Chọn sai cũng không sao, có giải thích ngay bên dưới.']],['Làm 10 câu cuối bài',['Đúng từ 8 câu thì mở bài kế tiếp. Làm lại bao nhiêu lần cũng được.']],['Gửi phiếu hoàn thành',['Xong 3 bài, vào mục Kết quả, sao chép phiếu gửi thầy Hòa.']]]],
+  ['steps','Học thế nào cho gọn?',[['Ba bài ngắn',['Hiểu đúng kiến thức; thiết kế hoạt động; tiếp nhận và phối hợp.']],['Bấm chọn, không phải viết',['Chọn sai cũng không sao, có giải thích ngay bên dưới.']],['Làm 10 câu cuối bài',['Đúng từ 8 câu thì mở bài kế tiếp. Số lần làm lại không giới hạn.']],['Gửi phiếu hoàn thành',['Xong 3 bài, vào mục Kết quả, sao chép phiếu gửi đ/c Huỳnh Đức Hòa (Phó Hiệu trưởng phụ trách).']]]],
   ['note','Khi vận dụng với học sinh: <b>không dùng vật thật</b>, không cho các em tự nhận dạng chất.'],
   ['key','📖 Cần đọc kỹ hơn?','Cuối mỗi trang có nút <b>“Đọc nguyên văn tài liệu”</b>.']]}]};
 
@@ -1182,7 +1182,7 @@ function resultView(){
   if(done){
     status.style.background='var(--soft)'; status.style.border='1.5px solid var(--ok)';
     status.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="M7 12.5l3 3 7-7.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
-      '<span><b>Đã hoàn thành khóa học.</b> Thầy cô sao chép phiếu hoàn thành bên dưới và gửi thầy Hòa để trường tổng hợp.</span>';
+      '<span><b>Đã hoàn thành khóa học.</b> Thầy cô sao chép phiếu hoàn thành bên dưới và gửi đ/c Huỳnh Đức Hòa (Phó Hiệu trưởng phụ trách) để trường tổng hợp.</span>';
   } else {
     status.style.background='var(--soft)'; status.style.border='1.5px solid var(--line)';
     status.innerHTML='<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="11" fill="none" stroke="var(--mu)" stroke-width="2.2" stroke-dasharray="3 3"/><path d="M12 7v6l4 2" stroke="var(--mu)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>'+
